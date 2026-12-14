@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+.vs/
+*.class
+*.exe
+*.log
+.env

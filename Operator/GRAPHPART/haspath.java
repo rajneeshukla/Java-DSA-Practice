@@ -1,0 +1,81 @@
+package Operator.GRAPHPART;
+
+import java.util.ArrayList;
+
+public class haspath 
+{
+       public static class Edge
+    {
+       int src; 
+       int dest;
+       int weight;
+
+
+       public Edge(int s, int d, int w)
+       {
+        this.src = s;
+        this.dest = d;
+        this.weight = w;
+
+       }
+    }
+
+    static void createGraph(ArrayList<Edge> graph[])
+    {
+       for(int i = 0; i<graph.length;i++)
+       {
+        graph[i] = new ArrayList<>();
+       }
+
+       graph[0].add(new Edge(0,1,1));
+       graph[0].add(new Edge(1,2,1));
+
+       graph[1].add(new Edge(1,0,1));
+       graph[1].add(new Edge(1,3,1));
+
+       graph[2].add(new Edge(2,0,1));
+       graph[2].add(new Edge(2,4,1));
+
+
+       graph[3].add(new Edge(3,1,1));
+       graph[3].add(new Edge(3,4,1));
+       graph[3].add(new Edge(3,5,1));
+
+       graph[4].add(new Edge(4,2,1));
+       graph[4].add(new Edge(4,3,1));
+       graph[4].add(new Edge(4,5,1));
+          
+       graph[5].add(new Edge(5,3,1));
+       graph[5].add(new Edge(5,4,1));   
+       graph[5].add(new Edge(5,6,1));  
+
+       graph[5].add(new Edge(6,5,1)); 
+    }
+    public static boolean haspath(ArrayList<Edge>[] graph, int src, int dest, boolean vis[])
+    {
+        if(src ==  dest)
+        {
+            return true;
+        }
+        vis[src] = true;
+        for(int i = 0; i<graph[src].size(); i++)// find what gives this an error by yourself ok then write i solve this problem on that day ;
+        {
+            Edge e = graph[src].get(i);
+            if(!vis[e.dest]&& haspath(graph, e.dest,dest,vis))
+            {
+                // e.dist = neighour;
+                return true;//means our function is found the next destination || means our function run succesfully and terminate
+                // this call and go on the next call;
+            }
+            
+        }
+        return false;
+    }
+
+    public static void main(String args[])
+    {
+       int v = 7;
+       ArrayList<Edge> graph[] = new ArrayList[v];
+       System.out.println(haspath(graph, 0, 5, new boolean[v]));
+    }
+}
